@@ -1,0 +1,1 @@
+watch -n 1 nvidia-smi --query-gpu=power.draw,memory.used,utilization.gpu --format=csv
