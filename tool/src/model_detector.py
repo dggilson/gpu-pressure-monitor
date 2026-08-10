@@ -2,6 +2,7 @@ import json
 import os
 import sys
 
+# Simple python script just to gather model info for the monitor
 def write_model_info(model_config, pid=None):
     """Call this from your inference script to give gpu-monitor model info"""
     if pid is None:

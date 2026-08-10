@@ -148,8 +148,10 @@ static void poll_maps(int pid_map_fd)
                 }
 
                 /* PCIe utilization */
+                //converts maximum PCIe to MB/s
                 float max_bw_mbs = g_metrics.hardware.pcie_max_bw_gbs * 1024.0f;
                 if (max_bw_mbs > 0) {
+                    // adds h->d and d->h transfers together into one number
                     float combined = p->transfers.h2d_mbs + p->transfers.d2h_mbs;
                     p->transfers.pcie_util_pct =
                         (combined / max_bw_mbs) * 100.0f;
@@ -157,7 +159,12 @@ static void poll_maps(int pid_map_fd)
                         p->transfers.pcie_util_pct = 100.0f;
                 }
 
-                /* pressure score */
+                /* pressure score 
+                - heavy bias towards mmap_per_sec since each call is a page fault stall (GPU idle)
+                - ioctls can be high just due to kernel launces or sync calls
+                - mmap_count make sures that if processes expereince historical pressure, this remains visible in the score.
+                - time the GPU spent stalled on page migrations
+                */
                 int score = 0;
                 score += (int)(p->mmap_per_sec  * 2.5);
                 score += (int)(p->ioctl_per_sec * 0.08);
@@ -166,8 +173,12 @@ static void poll_maps(int pid_map_fd)
                 if (score > 100) score = 100;
                 p->pressure_score = score;
 
-                /* KV cache */
+                /* KV cache 
+                - 
+                */
+                // if either is 0, nothing to analyze
                 if (km.alloc_count > 0 && km.alloc_bytes > 0) {
+                    //avg size of all allocations made by this proc - best that can be done since per alloc tackign is not available
                     uint64_t avg_alloc = km.alloc_bytes / km.alloc_count;
                     if (avg_alloc > 256 * 1024)
                         kv_cache_update(p, avg_alloc,

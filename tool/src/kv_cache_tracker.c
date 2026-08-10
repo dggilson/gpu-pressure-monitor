@@ -2,10 +2,8 @@
 #include <string.h>
 #include "../include/metrics.h"
 
-/* KV cache allocations are typically large, regular-sized,
-   and happen in pairs (keys + values) at decode time.
-   We detect them by looking for repeated equal-sized allocations. */
 
+/* Detecing KV cache allocations based on memory behavior. They are regular-sized so THis looks for repeated equal-size allocations in decode*/
 #define KV_MIN_SIZE_BYTES  (256 * 1024)   /* >256KB = likely KV */
 #define KV_PAIR_WINDOW_NS  (1000000ULL)   /* within 1ms = likely a pair */
 
@@ -36,7 +34,7 @@ void kv_cache_update(process_metrics_t *proc,
         kv->gpu_fraction = 0.0f;
     }
 
-    /* estimate per-layer size — every 22-32 allocs = one layer set */
+    /* estimate per-layer size every 22-32 allocs is one layer set */
     if (proc->alloc_count > 0 && kv->layer_count > 0)
         kv->per_layer_bytes = kv->size_bytes / kv->layer_count;
 

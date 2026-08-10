@@ -51,7 +51,7 @@ static const char *location_str(int loc) {
     }
 }
 
-/*ORIGINAL VERSION: was having too many errors while running that could not resolve, leaving it here in case I want to revert back to this version. Currently, using ncurses.*/
+/*ORIGINAL VERSION: was having too many errors while running that could not resolve, leaving it here in case I want to revert back to this version. Currently, using ncurses. THIS CODE IS NOT USED*/
 
 void dashboard_render(void) {
     pthread_mutex_lock(&g_metrics_lock);

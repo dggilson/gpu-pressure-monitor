@@ -46,7 +46,9 @@ struct {
     __type(value, u64);
 } memcpy_start SEC(".maps");
 
-/* helper: get or create a pid_metrics entry */
+/* helper: get or create a pid_metrics entry 
+- finds an exisiting entry in pid_map
+- creates a new one if it does not exist yet*/
 static __always_inline struct pid_metrics *get_or_create(u32 pid,
                                                           const char *comm)
 {
