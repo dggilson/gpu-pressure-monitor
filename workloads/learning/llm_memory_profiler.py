@@ -4,6 +4,7 @@ import psutil
 import torch
 import pynvml
 import transformers
+from huggingface_hub import HfApi
 
 
 from transformers import (
@@ -48,9 +49,12 @@ def print_mem(stage):
 ##############################################################################
 # Configuration
 ##############################################################################
+os.environ["HF_TOKEN"] = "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"
+api = HfApi()
+print(f"Logged in user: {api.whoami()['name']}")
 
-# MODEL_NAME = "meta-llama/Llama-3.1-8B"
-MODEL_NAME = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+MODEL_NAME = "meta-llama/Llama-3.1-8B"
+# MODEL_NAME = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
 
 BASE = """
 Explain the differences between prefill and decode stages
