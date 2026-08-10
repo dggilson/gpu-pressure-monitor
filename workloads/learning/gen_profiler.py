@@ -18,7 +18,7 @@ from pynvml import (
 # need to determine locaiton of objects and data (kv-cache, tensors)
 
 #HF - update token
-os.environ["HF_TOKEN"] = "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"
+os.environ["HF_TOKEN"] = ""
 api = HfApi()
 
 ##############################################################################

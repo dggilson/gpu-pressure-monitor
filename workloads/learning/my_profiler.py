@@ -12,7 +12,7 @@ from huggingface_hub import HfApi
 # need to determine locaiton of objects and data (kv-cache, tensors)
 
 #HF - update token
-os.environ["HF_TOKEN"] = "censored"
+os.environ["HF_TOKEN"] = ""
 api = HfApi()
 print(f"Logged in user: {api.whoami()['name']}")
 
