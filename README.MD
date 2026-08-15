@@ -1,3 +1,7 @@
+## Tool
+
+![image of tool running](/gpupressuremonitor.png)
+
 ## Justifcation for tool 
 1. Memory pressure causes real, measurable energy waste. Workloads that inefficiently use memory increase both costs and carbon footprint at scale.
 
@@ -29,3 +33,5 @@ Potential fixes:
 
 ## Considerations
 nvidia_vma_release count: noticed a pattern of vma releases matching mmaps. Wondering if anything can come of this.
+
+
